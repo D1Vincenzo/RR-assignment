@@ -2,13 +2,14 @@ import pandas as pd
 import json
 import os
 import matplotlib.pyplot as plt
+import numpy as np
 
 # 1. Load metadata
 with open('data/metadata.json', 'r') as f:
     metadata = json.load(f)
-# Assume metadata.json contains a conversion factor such as 'pixel_to_um'.
-# If not, adjust this based on your actual conversion logic.
-conversion_factor = metadata.get('conversion_factor', 1.0) 
+
+
+scale_factor = metadata.get('scale-factor-px-micron', 1.0) 
 
 # Get all CSV files to process
 files = [f for f in os.listdir('data') if f.endswith('.csv')]
@@ -23,13 +24,14 @@ for file_name in files:
     df = pd.read_csv(f'data/{file_name}')
     
     # 4a. Preprocess: compute diameter (unit: um)
-    df['diameter_um'] = df.iloc[:, 0] * conversion_factor 
+
+
+    df['diameter_px'] = 2 * np.sqrt(df['Area_px'] / np.pi)
+    df['diameter_um'] = df['diameter_px'] / scale_factor 
     
     # 4b. Save preprocessed data
     processed_path = f'processed_data/{file_name.replace(".csv", "_processed.csv")}'
     df.to_csv(processed_path, index=False)
-    
-    summary_results = []
     
     # 5a. Analyze: compute min, max, and median
     min_d = df['diameter_um'].min()
