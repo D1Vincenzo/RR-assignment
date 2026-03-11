@@ -17,3 +17,14 @@ summary_results = []
 # Create output directories
 os.makedirs('processed_data', exist_ok=True)
 os.makedirs('results', exist_ok=True)
+
+for file_name in files:
+    # 2. Read raw data
+    df = pd.read_csv(f'data/{file_name}')
+    
+    # 4a. Preprocess: compute diameter (unit: um)
+    df['diameter_um'] = df.iloc[:, 0] * conversion_factor 
+    
+    # 4b. Save preprocessed data
+    processed_path = f'processed_data/{file_name.replace(".csv", "_processed.csv")}'
+    df.to_csv(processed_path, index=False)
