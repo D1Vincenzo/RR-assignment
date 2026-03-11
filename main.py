@@ -53,3 +53,9 @@ for file_name in files:
     # 5c. Save figure
     plt.savefig(f'results/{file_name.replace(".csv", ".png")}')
     plt.close()
+    
+    # 5d. Save summary table
+    summary_df = pd.DataFrame(summary_results)
+    summary_df.to_csv('results/summary_table.csv', index=False)
+
+    print("Analysis complete. Please check the processed_data and results folders.")
