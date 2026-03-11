@@ -28,3 +28,28 @@ for file_name in files:
     # 4b. Save preprocessed data
     processed_path = f'processed_data/{file_name.replace(".csv", "_processed.csv")}'
     df.to_csv(processed_path, index=False)
+    
+    summary_results = []
+    
+    # 5a. Analyze: compute min, max, and median
+    min_d = df['diameter_um'].min()
+    max_d = df['diameter_um'].max()
+    median_d = df['diameter_um'].median()
+    
+    summary_results.append({
+        'file': file_name,
+        'min': min_d,
+        'max': max_d,
+        'median': median_d
+    })
+    
+    # 5b. Plot histogram
+    plt.figure(figsize=(8, 6))
+    plt.hist(df['diameter_um'], bins=15, color='skyblue', edgecolor='black')
+    plt.title(f'Diameter Distribution - {file_name}')
+    plt.xlabel('Diameter (μm)')
+    plt.ylabel('Frequency')
+    
+    # 5c. Save figure
+    plt.savefig(f'results/{file_name.replace(".csv", ".png")}')
+    plt.close()
